@@ -37,7 +37,15 @@ Content lives in `src/content/` (`projects.ts`, `services.ts`, `site.ts`); per-p
 
 ## Configuration
 
-Copy .env.example to .env.local for development. All VITE_ values are public and baked in at build time. Set VITE_SITE_URL to the final HTTPS origin for canonical links, social metadata and sitemap generation. VITE_STUDIO_LOCATION and VITE_CONTACT_EMAIL (public fallback) are optional.
+Copy .env.example to .env.local for development. All VITE_ values are public and baked in at build time. Canonical links, social metadata, structured data, robots.txt and sitemap.xml use https://signal73.com unless VITE_SITE_URL overrides it. VITE_STUDIO_LOCATION and VITE_CONTACT_EMAIL (public fallback) are optional.
+
+## SEO
+
+Every route is prerendered with its own title, description, canonical URL, Open Graph and X card tags (`public/og-image.png`, 1200×630), so crawlers get complete metadata without running JavaScript. `src/lib/useDocumentMeta.ts` keeps the same tags in step during client-side navigation. The home page carries Organization and WebSite structured data, limited to facts the site states. The 404 page and draft pages are `noindex`, have no canonical link, and are left out of the sitemap. `robots.txt` disallows `/api/`.
+
+## Legal pages (drafts)
+
+`/privacy` and `/terms` are drafts awaiting the owner's approval. They show a draft banner and a list of open questions, mark each unconfirmed detail with `<Confirm>`, are served `noindex`, and are excluded from the sitemap. To publish one: resolve every `<Confirm>` in `src/pages/Privacy.tsx` or `src/pages/Terms.tsx`, empty its `questions` list, set the "Last updated" date, and remove `draft: true` from its entry in `src/lib/meta.ts`. Then update the `keeps draft legal pages out of the sitemap` test in `src/lib/seo.test.tsx`. The terms cover use of the website only. Client projects use a separate agreement.
 
 ## Contact launch checklist
 

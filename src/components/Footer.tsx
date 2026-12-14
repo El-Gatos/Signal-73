@@ -60,6 +60,12 @@ export function Footer() {
 
         <div className="site-footer__base">
           <p>© {year} Signal 73</p>
+          <nav aria-label="Legal">
+            <ul className="site-footer__legal">
+              <li><Link to="/privacy">Privacy policy</Link></li>
+              <li><Link to="/terms">Terms of use</Link></li>
+            </ul>
+          </nav>
           <p className="muted">Designed and built in-house.</p>
         </div>
       </div>

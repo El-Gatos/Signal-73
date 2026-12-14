@@ -10,7 +10,9 @@ import CaseStudy from './pages/CaseStudy'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import Privacy from './pages/Privacy'
 import Services from './pages/Services'
+import Terms from './pages/Terms'
 import Work from './pages/Work'
 
 export function AppRoutes() {
@@ -22,6 +24,8 @@ export function AppRoutes() {
       <Route path="/services" element={<Services />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

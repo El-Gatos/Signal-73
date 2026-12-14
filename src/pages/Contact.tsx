@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { PageHead } from '../components/PageHead'
 import { site } from '../content/site'
 import {
@@ -281,7 +282,8 @@ export default function Contact() {
                   {status.kind === 'submitting' ? 'Sending…' : status.kind === 'error' ? 'Try again' : 'Send inquiry'}
                 </button>
                 <p className="inquiry__privacy muted">
-                  We only use these details to reply to you. They are never sold or added to a mailing list.
+                  We only use these details to reply to you. They are never sold or added to a mailing list.{' '}
+                  <Link to="/privacy">How we handle your inquiry</Link>.
                 </p>
               </div>
               <p className="visually-hidden" role="status">

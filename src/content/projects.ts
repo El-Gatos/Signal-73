@@ -51,7 +51,7 @@ export const projects: Project[] = [
     name: 'Good Neighbor Plumbing Co.',
     summary: 'An illustrated neighbourhood, six plumbing services and a direct route from a leaking pipe to a service request.',
     metaDescription:
-      'Case study: Good Neighbor Plumbing Co., a concept brand and website for a residential plumber, with original illustration, plain-language service pages and an accessible service request form.',
+      'Good Neighbor Plumbing Co., a concept brand and website for a residential plumber: original illustration, plain-language services, an accessible request form.',
     sector: 'Residential plumbing',
     year: '2026',
     disciplines: ['Brand concept', 'Illustration', 'Web design', 'Frontend development'],
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     name: 'PIVOT',
     summary: 'An experimental studio site built as a spatial experience: a chrome wordmark, a 3D helix and a gallery you travel through.',
     metaDescription:
-      'Case study: PIVOT, a concept website for an experimental motion and 3D studio, built with React Three Fiber, custom shaders and a depth-scrolling gallery with accessible fallbacks.',
+      'PIVOT, a concept website for an experimental motion and 3D studio: React Three Fiber, custom shaders and a depth-scrolling gallery with accessible fallbacks.',
     sector: 'Creative studio',
     year: '2026',
     disciplines: ['Art direction', 'Web design', 'WebGL & 3D', 'Motion'],

@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url)
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 const PORT = 5402
 const origin = `http://127.0.0.1:${PORT}`
-const routes = ['/', '/work', '/work/good-neighbor-plumbing', '/work/harlan-steel', '/work/pivot', '/services', '/about', '/contact', '/missing-page']
+const routes = ['/', '/work', '/work/good-neighbor-plumbing', '/work/harlan-steel', '/work/pivot', '/services', '/about', '/contact', '/privacy', '/terms', '/missing-page']
 const failures = []
 const fail = (msg) => {
   failures.push(msg)
@@ -64,6 +64,9 @@ for (const device of [
     const consoleErrors = errors.filter((e) => !(route === '/missing-page' && e.includes('404')))
     if (consoleErrors.length) fail(`${route}: console errors: ${consoleErrors.join(' | ')}`)
 
+    // Audit from the top: wherever the scroll loop stops, the sticky header can
+    // sit over a footer link and register as an obscured target.
+    await page.evaluate(() => window.scrollTo(0, 0))
     await page.addScriptTag({ content: axeSource })
     const axe = await page.evaluate(async () => {
       const r = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })
