@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { createHash } from 'node:crypto'
 import { emptyInquiry, validateInquiry, type InquiryFields } from '../src/lib/fields.ts'
 import { inquiryEmail } from './_lib/email.ts'
