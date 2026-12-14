@@ -1,0 +1,246 @@
+.service-index {
+  padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.service-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.service-index a {
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: border-color var(--dur-2) ease, background var(--dur-2) ease;
+}
+
+.service-index a:hover {
+  border-color: var(--ink);
+  background: var(--paper-2);
+}
+
+.service {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  scroll-margin-top: var(--header-h);
+}
+
+.service__grid {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+
+@media (min-width: 960px) {
+  .service__grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.service__title {
+  font-size: var(--step-3);
+  max-width: 14ch;
+}
+
+.service__short {
+  margin-top: 1rem;
+  max-width: 32ch;
+  color: var(--graphite);
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.service__body {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+.service__includes-title {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.service__includes {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 600px) {
+  .service__includes {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+  }
+}
+
+.service__includes li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.service__includes li::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.service__see {
+  margin-top: 2rem;
+}
+
+/* ---------- Trades ---------- */
+
+.trade-pack {
+  display: grid;
+  gap: 3rem 5rem;
+}
+
+@media (min-width: 960px) {
+  .trade-pack {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.trade-pack__title {
+  margin-top: 1.25rem;
+  font-size: var(--step-4);
+  max-width: 13ch;
+}
+
+.trade-pack__trades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 2rem;
+}
+
+.trade-pack__trades li {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-ink-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trade-pack__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.trade-pack__list li {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.trade-pack__list h3 {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  display: grid;
+  gap: 2rem;
+  counter-reset: step;
+}
+
+@media (min-width: 800px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.steps li {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.steps li:last-child {
+  border-top-color: var(--signal);
+}
+
+.steps__title {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+@media (min-width: 960px) {
+  .faq {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.faq__title {
+  margin-top: 1.25rem;
+  font-size: var(--step-4);
+  max-width: 12ch;
+}
+
+.faq__list {
+  border-top: 1px solid var(--rule);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq__item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.3rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--step-1);
+  font-weight: 540;
+  letter-spacing: -0.01em;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: '';
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  transition: background var(--dur-2) ease, border-color var(--dur-2) ease;
+}
+
+.faq__item[open] summary::after {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.faq__item p {
+  padding-bottom: 1.5rem;
+  max-width: 56ch;
+}

@@ -1,0 +1,58 @@
+.shot {
+  margin: 0;
+}
+
+.shot__frame {
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ink-2);
+  box-shadow:
+    0 0 0 1px rgb(18 20 19 / 0.12),
+    0 24px 48px -28px rgb(18 20 19 / 0.45);
+}
+
+.on-ink .shot__frame {
+  box-shadow:
+    0 0 0 1px rgb(243 240 234 / 0.12),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.shot__chrome {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #2a2c2a;
+}
+
+.shot__chrome span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(243 240 234 / 0.22);
+}
+
+.shot img {
+  width: 100%;
+  background: var(--ink-3);
+}
+
+.shot--mobile .shot__frame {
+  border-radius: clamp(18px, 3vw, 30px);
+  border: clamp(5px, 0.8vw, 9px) solid #1a1c1b;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.shot__caption {
+  margin-top: 0.9rem;
+  font-size: var(--step--1);
+  color: var(--graphite);
+}
+
+.on-ink .shot__caption {
+  color: var(--fog);
+}
+
+.shot--mobile .shot__caption {
+  text-align: center;
+}

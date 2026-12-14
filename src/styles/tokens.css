@@ -1,0 +1,51 @@
+/*
+ * Signal 73 design tokens.
+ *
+ * Paper and ink carry almost everything. Signal (vermilion) is the one
+ * transmitted colour: the mark, the primary action, focus, and the pulse on
+ * the carrier line. It is never used for body text on paper; signal-text is
+ * the darker variant that passes AA at small sizes.
+ */
+:root {
+  --paper: #f3f0ea;
+  --paper-2: #e9e5dc;
+  --paper-3: #dcd7cb;
+  --ink: #121413;
+  --ink-2: #1c1f1d;
+  --ink-3: #2a2e2b;
+  --graphite: #575a56; /* secondary text on paper, 6.4:1 */
+  --fog: #a6a8a2; /* secondary text on ink, 7.6:1 */
+  --signal: #ea4a1f;
+  --signal-text: #b8350f; /* small text on paper, 5.0:1 */
+  --signal-soft: #f6d3c5;
+
+  --rule: rgb(18 20 19 / 0.14);
+  --rule-strong: rgb(18 20 19 / 0.32);
+  --rule-ink: rgb(243 240 234 / 0.14);
+  --rule-ink-strong: rgb(243 240 234 / 0.3);
+
+  --font-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid type scale */
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.28rem + 0.8vw, 1.95rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.6vw, 2.9rem);
+  --step-4: clamp(2.5rem, 1.9rem + 2.9vw, 4.4rem);
+  --step-5: clamp(3rem, 2rem + 5vw, 7.4rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 3.5rem);
+  --max: 1440px;
+  --measure: 62ch;
+  --header-h: 4.5rem;
+
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+}

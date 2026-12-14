@@ -1,0 +1,53 @@
+.carrier {
+  --carrier-ink: var(--ink);
+  --carrier-signal: var(--signal);
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+.carrier__end {
+  position: absolute;
+  top: 0;
+  color: var(--graphite);
+}
+
+.carrier__end--from {
+  left: 0;
+}
+
+.carrier__end--to {
+  right: 0;
+}
+
+.carrier__stage {
+  position: relative;
+  height: clamp(96px, 7vw + 60px, 150px);
+}
+
+.carrier__still,
+.carrier__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carrier__still {
+  overflow: visible;
+}
+
+.carrier__still-line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.carrier__still-key {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+}
+
+.carrier.is-live .carrier__still {
+  display: none;
+}

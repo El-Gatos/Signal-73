@@ -1,0 +1,75 @@
+{
+  "services": [
+    {
+      "name": "Leak & Pipe Repair",
+      "shortName": "Leaks & Pipes",
+      "summary": "From a slow drip under the sink to a pipe that gave out behind the wall — found carefully, fixed properly, and explained plainly."
+    },
+    {
+      "name": "Drain & Sewer Services",
+      "shortName": "Drains & Sewer",
+      "summary": "Slow sinks, stubborn tubs and main-line backups, cleared with the right tool for the job — and a clear explanation of what caused them."
+    },
+    {
+      "name": "Water Heater Repair & Installation",
+      "shortName": "Water Heaters",
+      "summary": "Tank and tankless repair, replacement and installation — with honest guidance on whether to fix what you have or start fresh."
+    },
+    {
+      "name": "Fixtures & Faucets",
+      "shortName": "Fixtures & Faucets",
+      "summary": "Faucets, toilets, showers, disposals and more — repaired or installed with the kind of care you notice every time you use them."
+    },
+    {
+      "name": "Emergency Plumbing",
+      "shortName": "Emergencies",
+      "summary": "When water is going where it shouldn’t, calm matters. What to do right now, and how urgent requests are handled."
+    },
+    {
+      "name": "Preventative Maintenance",
+      "shortName": "Maintenance",
+      "summary": "A thoughtful look over your home’s plumbing before small things become big ones. The most boring service we offer, and maybe the most valuable."
+    }
+  ],
+  "materials": [
+    {
+      "name": "The Junction",
+      "type": "Staircases",
+      "material": "Blackened steel",
+      "finish": "Selenium patina + matte wax",
+      "src": "/work/harlan/junction-400.webp",
+      "alt": "Blackened steel staircase in a commercial interior"
+    },
+    {
+      "name": "Westline",
+      "type": "Screens",
+      "material": "Weathering steel",
+      "finish": "Accelerated Corten oxide",
+      "src": "/work/harlan/westline-400.webp",
+      "alt": "Perforated weathering steel exterior screen"
+    },
+    {
+      "name": "Canyon Residence",
+      "type": "Railings",
+      "material": "Powder-coated steel",
+      "finish": "AAMA 2605 Matte Mineral",
+      "src": "/work/harlan/canyon-400.webp",
+      "alt": "Powder-coated steel residential guardrail"
+    },
+    {
+      "name": "Common Ground",
+      "type": "Screens",
+      "material": "Brass",
+      "finish": "Satin aged C260 brass",
+      "src": "/work/harlan/common-ground-400.webp",
+      "alt": "Brass partition in a restaurant interior"
+    },
+    {
+      "name": "Mercer Courtyard",
+      "type": "Canopies",
+      "material": "Zinc-primed structural steel",
+      "finish": "AAMA 2605 Matte Charcoal",
+      "alt": "Cantilevered steel entry canopy and louver trellis shop elevation"
+    }
+  ]
+}

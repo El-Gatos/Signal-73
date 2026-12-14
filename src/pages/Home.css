@@ -1,0 +1,286 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: clamp(3rem, 2rem + 6vw, 7.5rem);
+  padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--graphite);
+}
+
+.hero__eyebrow::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.hero__title {
+  margin-top: 1.75rem;
+  font-size: var(--step-5);
+  max-width: 13ch;
+  font-weight: 580;
+}
+
+.hero__title .serif {
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.hero__foot {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+@media (min-width: 900px) {
+  .hero__foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.hero__lead {
+  color: var(--ink-3);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero__eyebrow,
+  html.js .hero__title,
+  html.js .hero__foot,
+  html.js .hero .carrier {
+    animation: hero-in 1s var(--ease-out) both;
+  }
+  html.js .hero__title { animation-delay: 80ms; }
+  html.js .hero__foot { animation-delay: 220ms; }
+  html.js .hero .carrier { animation-delay: 320ms; }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- Trades ---------- */
+
+.trades {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+@media (min-width: 960px) {
+  .trades {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.trades__title {
+  margin-top: 1.25rem;
+  font-size: var(--step-4);
+  max-width: 11ch;
+}
+
+.trades__scene {
+  font-size: var(--step-3);
+  line-height: 1.08;
+  max-width: 20ch;
+  margin-bottom: 2rem;
+}
+
+.trades__body .prose {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.trades__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2.25rem;
+}
+
+.trades__list li {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trades__list .trades__more {
+  border-style: dashed;
+  color: var(--graphite);
+}
+
+/* ---------- Work ---------- */
+
+.home-work__note {
+  margin-top: 1.25rem;
+  max-width: 48ch;
+}
+
+.home-work__list {
+  display: grid;
+  gap: clamp(4.5rem, 3rem + 6vw, 9rem);
+}
+
+/* ---------- Services ---------- */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 700px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .service-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service-grid__item {
+  padding: 1.75rem 1.5rem 2.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.service-grid__title {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.service-grid__item p {
+  max-width: 34ch;
+}
+
+.service-grid__more {
+  margin-top: 2.5rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 560;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2rem;
+}
+
+.text-link::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.text-link:hover::before {
+  transform: scale(1.4);
+}
+
+/* ---------- Principles ---------- */
+
+.principles {
+  display: grid;
+  gap: 3rem 4rem;
+}
+
+@media (min-width: 800px) {
+  .principles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.principles dt {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+}
+
+.principles dd {
+  max-width: 44ch;
+}
+
+/* ---------- Process ---------- */
+
+.process {
+  display: grid;
+  gap: 2.5rem 2rem;
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .process {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* The carrier runs through the steps. */
+  .process::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule-ink-strong);
+  }
+}
+
+.process__step {
+  position: relative;
+}
+
+.process__pip {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid var(--paper);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.process__step:last-child .process__pip {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.process__title {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.process__step p {
+  max-width: 32ch;
+}

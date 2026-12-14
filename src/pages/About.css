@@ -1,0 +1,135 @@
+.name-story {
+  display: grid;
+  gap: 4rem 5rem;
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .name-story {
+    grid-template-columns: 6fr 6fr;
+  }
+}
+
+.name-story__title {
+  margin-top: 1.25rem;
+  font-size: var(--step-4);
+  max-width: 14ch;
+}
+
+.name-story__prose {
+  margin-top: 2rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.name-story__prose em {
+  font-size: 1.15em;
+}
+
+.mark-study {
+  margin: 0;
+}
+
+.mark-study__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--rule-ink);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--rule-ink) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, var(--rule-ink) 1px, transparent 1px) 0 0 / 6.25% 100%;
+  background-color: var(--ink-2);
+}
+
+.mark-study__mark {
+  width: 66%;
+  fill: var(--paper);
+  transition: transform 1.1s var(--ease-in-out);
+}
+
+.mark-study__mark .mark-el:nth-child(-n + 5) {
+  fill: var(--signal);
+}
+
+.mark-study__mark.is-turned {
+  transform: rotate(180deg);
+}
+
+.mark-study__digit {
+  position: absolute;
+  left: 1.1rem;
+  color: var(--fog);
+  transition: opacity var(--dur-2) ease;
+}
+
+.mark-study__digit--top {
+  top: 1rem;
+}
+
+.mark-study__digit--bottom {
+  bottom: 1rem;
+}
+
+.mark-study__caption {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+  color: var(--fog);
+  max-width: 54ch;
+}
+
+/* ---------- Beliefs ---------- */
+
+.beliefs {
+  display: grid;
+  gap: 3rem 4rem;
+}
+
+@media (min-width: 800px) {
+  .beliefs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.beliefs > div {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.beliefs dt {
+  font-size: var(--step-2);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+}
+
+.beliefs dd {
+  max-width: 46ch;
+}
+
+/* ---------- Studio ---------- */
+
+.studio {
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+@media (min-width: 960px) {
+  .studio {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.studio__title {
+  margin-top: 1.25rem;
+  font-size: var(--step-4);
+}
+
+.studio__prose {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}

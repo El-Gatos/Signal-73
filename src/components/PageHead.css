@@ -1,0 +1,52 @@
+.page-head {
+  padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+  padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.page-head__label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--graphite);
+}
+
+.page-head__label::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.page-head__title {
+  margin-top: 1.5rem;
+  font-size: var(--step-5);
+  max-width: 14ch;
+}
+
+.page-head__title .serif {
+  font-size: 1.06em;
+}
+
+.page-head__lead {
+  margin-top: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 52ch;
+  color: var(--ink-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .page-head .wrap > * {
+    animation: hero-in 0.9s var(--ease-out) both;
+  }
+  html.js .page-head__title { animation-delay: 70ms !important; }
+  html.js .page-head__lead { animation-delay: 160ms !important; }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

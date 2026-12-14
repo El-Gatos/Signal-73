@@ -1,4 +1,23 @@
+# Dependencies and build output
 node_modules/
 dist/
+dist-ssr/
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+
+# Secrets: environment files, keys, credentials
 .env*
 !.env.example
+*.pem
+*.key
+credentials*.json
+.vercel/
+
+# Logs and OS / editor noise
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
