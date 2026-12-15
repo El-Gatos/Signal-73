@@ -89,6 +89,12 @@ describe('legal pages', () => {
     if (!metaFor(path).draft) expect(screen.queryAllByText('To confirm:')).toHaveLength(0)
   })
 
+  it.each(['/privacy', '/terms'])('%s names the sole proprietor rather than implying a separate company', (path) => {
+    renderAt(path)
+    expect(screen.getAllByText(/Jacob Wainwright, operating as Signal 73/).length).toBeGreaterThan(0)
+    expect(screen.getByText(/not a separate company/)).toBeInTheDocument()
+  })
+
   it('says the terms do not govern client projects and discloses the concept portfolio', () => {
     renderAt('/terms')
     expect(screen.getByText(/They do not cover client work\./)).toBeInTheDocument()
