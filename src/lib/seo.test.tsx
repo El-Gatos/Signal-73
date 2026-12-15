@@ -42,42 +42,46 @@ describe('page metadata', () => {
     expect(site.url).toMatch(/^https:\/\/[^/]+[^/]$/)
   })
 
-  it('keeps draft legal pages out of the sitemap until approved', () => {
-    expect(metaFor('/privacy').draft).toBe(true)
-    expect(metaFor('/terms').draft).toBe(true)
-    expect(indexablePages.map((p) => p.path)).not.toContain('/privacy')
-    expect(indexablePages.map((p) => p.path)).toContain('/work/pivot')
+  it('lists every published page in the sitemap, including both legal pages', () => {
+    const paths = indexablePages.map((p) => p.path)
+    for (const path of ['/', '/work', '/work/pivot', '/contact', '/privacy', '/terms']) expect(paths).toContain(path)
+    expect(allPages.filter((p) => p.draft)).toHaveLength(0)
   })
 
   it('updates canonical, social and robots tags on client-side navigation', async () => {
     seedHead()
     const user = userEvent.setup()
-    renderAt('/work')
-    expect(document.title).toBe('Work — Signal 73')
-    expect(head('link[rel="canonical"]', 'href')).toBe(`${site.url}/work`)
-    expect(head('meta[property="og:url"]')).toBe(`${site.url}/work`)
-    expect(head('meta[name="robots"]')).toBeNull()
-
-    // A draft legal page is noindex and has no canonical.
-    await user.click(within(screen.getByRole('navigation', { name: 'Legal' })).getByRole('link', { name: 'Privacy policy' }))
-    expect(document.title).toBe('Privacy policy — Signal 73')
+    // The not-found page is noindex and has no canonical.
+    renderAt('/no-such-page')
+    expect(document.title).toBe('No signal — Signal 73')
     expect(head('meta[name="robots"]')).toBe('noindex')
     expect(head('link[rel="canonical"]', 'href')).toBeNull()
-    expect(head('meta[name="twitter:description"]')).toBe(metaFor('/privacy').description)
 
-    // Back to an indexable page: robots removed, canonical restored.
-    await user.click(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'About' }))
+    // An indexable page: robots removed, canonical and og:url restored.
+    await user.click(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'Work' }))
+    expect(document.title).toBe('Work — Signal 73')
     expect(head('meta[name="robots"]')).toBeNull()
-    expect(head('link[rel="canonical"]', 'href')).toBe(`${site.url}/about`)
+    expect(head('link[rel="canonical"]', 'href')).toBe(`${site.url}/work`)
+    expect(head('meta[property="og:url"]')).toBe(`${site.url}/work`)
+
+    // A published legal page is indexable too.
+    await user.click(within(screen.getByRole('navigation', { name: 'Legal' })).getByRole('link', { name: 'Privacy policy' }))
+    expect(document.title).toBe('Privacy policy — Signal 73')
+    expect(head('meta[name="robots"]')).toBeNull()
+    expect(head('link[rel="canonical"]', 'href')).toBe(`${site.url}/privacy`)
+    expect(head('meta[name="twitter:description"]')).toBe(metaFor('/privacy').description)
   })
 })
 
 describe('legal pages', () => {
-  it.each(['/privacy', '/terms'])('%s is clearly labelled as a draft with open questions', (path) => {
+  it.each(['/privacy', '/terms'])('%s is published cleanly with its date and a working index', (path) => {
     renderAt(path)
-    expect(screen.getByRole('heading', { name: /awaiting the owner’s approval/ })).toBeInTheDocument()
-    expect(screen.getByText(/Draft · Not yet in effect/)).toBeInTheDocument()
-    expect(screen.getAllByText('To confirm:').length).toBeGreaterThan(1)
+    expect(screen.queryByText(/Draft/)).toBeNull()
+    expect(screen.queryByText(/awaiting the owner’s approval/)).toBeNull()
+    expect(screen.queryAllByText('To confirm:')).toHaveLength(0)
+    expect(screen.queryByText(/attorney|lawyer|legal review|certified|fully compliant/i)).toBeNull()
+    const updated = metaFor(path).updated!
+    expect(screen.getByText(/Last updated:/).querySelector('time')).toHaveAttribute('dateTime', updated)
     const index = screen.getByRole('navigation', { name: 'On this page' })
     for (const link of within(index).getAllByRole('link')) {
       expect(document.getElementById(link.getAttribute('href')!.slice(1))).not.toBeNull()
@@ -97,6 +101,14 @@ describe('legal pages', () => {
     renderAt(path)
     expect(screen.getAllByText(/Jacob Wainwright, operating as Signal 73/).length).toBeGreaterThan(0)
     expect(screen.getByText(/not a separate company/)).toBeInTheDocument()
+  })
+
+  it('leaves out the unreviewed disclaimer, liability and venue clauses', () => {
+    renderAt('/terms')
+    expect(screen.queryByRole('heading', { name: /Disclaimer|Limitation of liability/ })).toBeNull()
+    expect(screen.getByText('These terms are governed by the laws of the State of California, United States.')).toBeInTheDocument()
+    expect(screen.queryByText(/court|venue|exclusive jurisdiction/i)).toBeNull()
+    expect(screen.queryByText(/trademark (search|clearance|cleared)/i)).toBeNull()
   })
 
   it('says the terms do not govern client projects and discloses the concept portfolio', () => {

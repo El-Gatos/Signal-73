@@ -1,23 +1,17 @@
 import { Link } from 'react-router'
-import { Confirm, ContactRoute, LegalPage, type LegalSection } from '../components/Legal'
+import { ContactRoute, LegalPage, type LegalSection } from '../components/Legal'
 import { projects } from '../content/projects'
 
 /*
  * Owner decisions (2026-12-15): Jacob Wainwright, individual sole proprietor
  * operating as Signal 73, California; US clients; the three case studies are
  * self-initiated concepts; some visual assets were AI-assisted (Claude and
- * ChatGPT); California law proposed, subject to legal review. Fonts are OFL
- * (package.json license fields). Legal provisions still awaiting review are
- * wrapped in <Confirm>.
+ * ChatGPT); California governing law, no venue clause. Fonts are OFL
+ * (package.json license fields). Published by the owner's decision on
+ * 2026-12-15 without attorney review; the disclaimer and limitation of
+ * liability were left out rather than published unreviewed. No trademark
+ * clearance is claimed.
  */
-
-const questions = [
-  <>Attorney: review the disclaimer and the limitation of liability, which are kept short and plain on purpose.</>,
-  <>Attorney: confirm California as the governing law, and whether to name a county or court for disputes.</>,
-  <>Attorney: does anything require a postal address on these pages? None is published, and none should be invented.</>,
-  <>Attorney: check the intellectual property wording, including how it treats AI-assisted visual assets.</>,
-  <>Have you checked that the concept names (Good Neighbor Plumbing Co., Harlan Steel, PIVOT) don’t conflict with real businesses or trademarks?</>,
-]
 
 const projectNames = projects.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' and $1')
 
@@ -91,9 +85,6 @@ const sections: LegalSection[] = [
           IBM Plex Mono are used under the SIL Open Font License. Other names and trademarks belong to their owners, and mentioning them
           doesn’t suggest any connection or endorsement.
         </p>
-        <p>
-          <Confirm>attorney review of this section</Confirm>
-        </p>
       </>
     ),
   },
@@ -113,9 +104,6 @@ const sections: LegalSection[] = [
           <li>some of their visual assets were created with the help of AI tools (Claude and ChatGPT);</li>
           <li>any similarity to a real business with a similar name is unintended.</li>
         </ul>
-        <p>
-          <Confirm>that you have checked the concept names against real businesses and trademarks</Confirm>
-        </p>
       </>
     ),
   },
@@ -127,28 +115,6 @@ const sections: LegalSection[] = [
         Some pages link to websites run by others, such as our service providers’ privacy policies. We don’t control those sites and
         aren’t responsible for what they contain or how they handle your information. A link doesn’t mean we endorse a site. Email links
         open your own email app.
-      </p>
-    ),
-  },
-  {
-    id: 'disclaimer',
-    title: 'Disclaimer',
-    body: (
-      <p>
-        We take care with this website, but we provide it as it is. Its content is general information, not professional advice for your
-        situation, and we can’t promise the site will always be available or free of errors. Nothing in these terms takes away rights you
-        have under the law that can’t be waived. <Confirm>attorney review of this section</Confirm>
-      </p>
-    ),
-  },
-  {
-    id: 'liability',
-    title: 'Limitation of liability',
-    body: (
-      <p>
-        To the extent the law allows, we aren’t responsible for indirect losses, such as lost data, profit or business, that come from
-        using this website or relying on its content. This doesn’t limit any responsibility that the law doesn’t allow us to limit.{' '}
-        <Confirm>attorney review of this section</Confirm>
       </p>
     ),
   },
@@ -175,8 +141,7 @@ const sections: LegalSection[] = [
     title: 'Governing law',
     body: (
       <p>
-        Proposed: these terms are governed by the laws of the State of California, United States.{' '}
-        <Confirm>attorney review of the governing law, and whether to name a county or court for disputes</Confirm>
+        These terms are governed by the laws of the State of California, United States.
       </p>
     ),
   },
@@ -185,8 +150,7 @@ const sections: LegalSection[] = [
     title: 'Contact',
     body: (
       <p>
-        Jacob Wainwright, operating as Signal 73, California, United States. Email <ContactRoute />.{' '}
-        <Confirm>attorney review of whether a postal address must be published</Confirm>
+        Jacob Wainwright, operating as Signal 73, California, United States. Email <ContactRoute />.
       </p>
     ),
   },
@@ -199,7 +163,6 @@ export default function Terms() {
       label="Terms"
       title={<>Website terms <span className="serif">of use.</span></>}
       lead={<p>How you can use this website. Client projects are covered by a separate written agreement, not by these terms.</p>}
-      questions={questions}
       sections={sections}
     />
   )

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Confirm, ContactRoute, LegalPage, LEGAL_CONTACT, type LegalSection } from '../components/Legal'
+import { ContactRoute, LegalPage, LEGAL_CONTACT, type LegalSection } from '../components/Legal'
 
 /*
  * Sources for every factual statement:
@@ -18,18 +18,11 @@ import { Confirm, ContactRoute, LegalPage, LEGAL_CONTACT, type LegalSection } fr
  * denies (403) rather than challenging; no sale, no marketing lists;
  * no forwarding or CRM (confirmed 2026-12-15); not directed to children
  * under 13.
- * Anything still open is wrapped in <Confirm>.
+ * Published by the owner's decision on 2026-12-15 without attorney review;
+ * the page makes no claim of legal review or of compliance with any law.
  */
 
 const CHECKED = '15 December 2026'
-
-const questions = [
-  <>Attorney: does anything require a postal address on these pages? None is published, and none should be invented.</>,
-  <>Attorney: confirm which state privacy laws apply. California’s CCPA covers only businesses above certain size thresholds.</>,
-  <>How long do Vercel’s request logs keep data on your plan, and what fields do they include? The policy names the kinds of data, not a period.</>,
-  <>How long does Resend keep the emails it sends for you, including their content? The policy describes this without a period.</>,
-  <>Check whether you need to file a fictitious business name statement for “Signal 73” in your county. The policy names you as the operator either way.</>,
-]
 
 const sections: LegalSection[] = [
   {
@@ -238,7 +231,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Vercel keeps request logs, and Resend keeps records of the emails it sends, for periods set by their services and our account
-          plans, not by us. <Confirm>how long each provider keeps this data on your plans</Confirm>
+          plans, not by us.
         </p>
       </>
     ),
@@ -254,8 +247,7 @@ const sections: LegalSection[] = [
           within 30 calendar days, subject to applicable law.
         </p>
         <p>
-          Depending on where you live, you may have other rights under the law. We will handle any request as that law requires.{' '}
-          <Confirm>attorney review of which state privacy laws apply</Confirm>
+          Depending on where you live, you may have additional rights under the law.
         </p>
       </>
     ),
@@ -300,8 +292,7 @@ const sections: LegalSection[] = [
     title: 'Contact',
     body: (
       <p>
-        Jacob Wainwright, operating as Signal 73, California, United States. Email <ContactRoute />.{' '}
-        <Confirm>attorney review of whether a postal address must be published</Confirm>
+        Jacob Wainwright, operating as Signal 73, California, United States. Email <ContactRoute />.
       </p>
     ),
   },
@@ -314,7 +305,6 @@ export default function Privacy() {
       label="Privacy"
       title={<>Privacy <span className="serif">policy.</span></>}
       lead={<p>What we collect when you use this website or send us an inquiry, why, who helps us handle it, and how to ask about it.</p>}
-      questions={questions}
       sections={sections}
     />
   )

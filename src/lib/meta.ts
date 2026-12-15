@@ -53,13 +53,13 @@ export const staticPages: PageMeta[] = [
     path: '/privacy',
     title: `Privacy policy — ${BRAND}`,
     description: 'What Signal 73 collects when you use this website or send a project inquiry, why, who processes it, and how to ask about your data.',
-    draft: true,
+    updated: '2026-12-15',
   },
   {
     path: '/terms',
     title: `Website terms of use — ${BRAND}`,
     description: 'The terms for using the Signal 73 website, including intellectual property, concept portfolio projects, external links and disclaimers.',
-    draft: true,
+    updated: '2026-12-15',
   },
 ]
 

@@ -43,9 +43,11 @@ Copy .env.example to .env.local for development. All VITE_ values are public and
 
 Every route is prerendered with its own title, description, canonical URL, Open Graph and X card tags (`public/og-image.png`, 1200×630), so crawlers get complete metadata without running JavaScript. `src/lib/useDocumentMeta.ts` keeps the same tags in step during client-side navigation. The home page carries Organization and WebSite structured data, limited to facts the site states. The 404 page and draft pages are `noindex`, have no canonical link, and are left out of the sitemap. `robots.txt` disallows `/api/`.
 
-## Legal pages (drafts)
+## Legal pages
 
-`/privacy` and `/terms` are drafts awaiting the owner's approval. They show a draft banner and a list of open questions, mark each unconfirmed detail with `<Confirm>`, are served `noindex`, and are excluded from the sitemap. To publish one: resolve every `<Confirm>` in `src/pages/Privacy.tsx` or `src/pages/Terms.tsx`, empty its `questions` list, set the "Last updated" date, and remove `draft: true` from its entry in `src/lib/meta.ts`. Then update the `keeps draft legal pages out of the sitemap` test in `src/lib/seo.test.tsx`. The terms cover use of the website only. Client projects use a separate agreement.
+`/privacy` and `/terms` were published by the owner's decision without attorney review. They make no claim of legal review or of compliance with any particular law. The terms leave out a disclaimer and limitation of liability rather than publish unreviewed clauses, and name California law without a venue clause. The terms cover use of the website only; client projects use a separate agreement.
+
+Each page's date is the `updated` field in `src/lib/meta.ts`. It is shown as "Last updated" and used as the sitemap's lastmod. To revise a page, set `draft: true` while editing: the page then shows a review banner, is served `noindex`, and is left out of the sitemap. Mark open details with `<Confirm>` from `src/components/Legal.tsx`. The tests fail if a page without `draft` still has a `<Confirm>` or has no `updated` date.
 
 ## Contact launch checklist
 
