@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { BookingSection } from '../components/BookingSection'
 import { PageHead } from '../components/PageHead'
 import { site } from '../content/site'
 import {
@@ -293,6 +294,8 @@ export default function Contact() {
           )}
         </div>
       </section>
+
+      <BookingSection />
     </>
   )
 }

@@ -1,0 +1,97 @@
+.booking {
+  padding-bottom: clamp(5rem, 4rem + 5vw, 9rem);
+}
+
+.booking__inner {
+  display: grid;
+  gap: 2.5rem 5rem;
+  padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+@media (min-width: 1060px) {
+  .booking__inner {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+  .booking__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.booking__intro {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.booking__label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--graphite);
+}
+
+.booking__label::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.booking__title {
+  font-size: var(--step-3);
+  max-width: 14ch;
+}
+
+.booking__text {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 40ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.booking__link {
+  margin-top: 0.5rem;
+}
+
+/* Reserve room for the booker so the page doesn't jump when it arrives. */
+.booking__frame {
+  position: relative;
+  min-width: 0;
+  min-height: 36rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fbfaf7;
+}
+
+.booking__frame.is-ready {
+  min-height: 0;
+  border-color: transparent;
+  background: none;
+}
+
+.booking__status {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.booking__cal {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.booking__cal iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.booking__keep {
+  white-space: nowrap;
+}

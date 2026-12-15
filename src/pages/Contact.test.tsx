@@ -105,3 +105,25 @@ it('keeps the letter through failure, locks duplicate sends and confirms only a 
     vi.unstubAllEnvs()
   }
 })
+
+describe('Consultation booking section', () => {
+  it('follows the form with the booking copy and a direct fallback link', () => {
+    setup()
+    const heading = screen.getByRole('heading', { level: 2, name: 'Prefer to talk it through?' })
+    const section = heading.closest('section')!
+    expect(section).toHaveTextContent(
+      'Schedule a free 20-minute consultation to discuss your business, website, and what you’re looking to build.',
+    )
+    const form = document.querySelector('form.inquiry')!
+    expect(form.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const link = screen.getByRole('link', { name: /Open booking calendar/ })
+    expect(link).toHaveAttribute('href', 'https://cal.com/signal73/consultation')
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
+  it('requests nothing from Cal.com until the section nears the viewport', () => {
+    setup()
+    expect(document.querySelector('script[src*="cal.com"]')).toBeNull()
+    expect(window.Cal).toBeUndefined()
+  })
+})
