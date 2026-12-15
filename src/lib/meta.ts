@@ -9,6 +9,12 @@ export interface PageMeta {
    * noindex, without a canonical link, and are left out of the sitemap.
    */
   draft?: boolean
+  /**
+   * ISO date (YYYY-MM-DD) a legal page took effect. Set it to the deployment
+   * date when the page is published; it is shown on the page and used as the
+   * sitemap's lastmod.
+   */
+  updated?: string
 }
 
 const BRAND = 'Signal 73'

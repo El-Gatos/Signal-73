@@ -17,7 +17,6 @@ const questions = [
   <>Attorney: does anything require a postal address on these pages? None is published, and none should be invented.</>,
   <>Attorney: check the intellectual property wording, including how it treats AI-assisted visual assets.</>,
   <>Have you checked that the concept names (Good Neighbor Plumbing Co., Harlan Steel, PIVOT) don’t conflict with real businesses or trademarks?</>,
-  <>The effective date: the date you approve and publish these terms.</>,
 ]
 
 const projectNames = projects.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' and $1')
@@ -167,9 +166,7 @@ const sections: LegalSection[] = [
     title: 'Changes to these terms',
     body: (
       <p>
-        We may update these terms. The version on this page, with the date below, is the one that applies.
-        <br />
-        Last updated: <Confirm>the date these terms are approved and published</Confirm>
+        We may update these terms. The version on this page, with its “last updated” date, is the one that applies.
       </p>
     ),
   },

@@ -16,8 +16,8 @@ import { Confirm, ContactRoute, LegalPage, LEGAL_CONTACT, type LegalSection } fr
  * purpose-based retention with an annual review of older inquiries; 30-day
  * response aim; Vercel Analytics and Speed Insights disabled; firewall
  * denies (403) rather than challenging; no sale, no marketing lists;
- * forwarding and CRM undecided, so only the verified delivery path is
- * described; not directed to children under 13.
+ * no forwarding or CRM (confirmed 2026-12-15); not directed to children
+ * under 13.
  * Anything still open is wrapped in <Confirm>.
  */
 
@@ -29,7 +29,6 @@ const questions = [
   <>How long do Vercel’s request logs keep data on your plan, and what fields do they include? The policy names the kinds of data, not a period.</>,
   <>How long does Resend keep the emails it sends for you, including their content? The policy describes this without a period.</>,
   <>Check whether you need to file a fictitious business name statement for “Signal 73” in your county. The policy names you as the operator either way.</>,
-  <>The effective date: the date you approve and publish this policy.</>,
 ]
 
 const sections: LegalSection[] = [
@@ -195,8 +194,9 @@ const sections: LegalSection[] = [
           </tbody>
         </table>
         <p>
-          These providers are based in the United States and may process information in other countries. This list describes the
-          services we use today. If that changes, we will update this page.
+          We don’t forward inquiries to anyone else or copy them into other tools, such as a customer relationship manager. These
+          providers are based in the United States and may process information in other countries. This list describes the services we
+          use today. If that changes, we will update this page.
         </p>
       </>
     ),
@@ -291,9 +291,7 @@ const sections: LegalSection[] = [
     title: 'Changes to this policy',
     body: (
       <p>
-        If how we handle personal information changes, we will update this page and the date below.
-        <br />
-        Last updated: <Confirm>the date this policy is approved and published</Confirm>
+        If how we handle personal information changes, we will update this page and its “last updated” date.
       </p>
     ),
   },

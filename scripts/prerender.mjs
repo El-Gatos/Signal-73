@@ -75,7 +75,9 @@ for (const meta of allPages) {
 writeFileSync(join(dist, '404.html'), page(notFoundMeta, render('/__not-found__'), { noindex: true }))
 console.log('prerendered 404.html')
 
-const urls = indexablePages.map((p) => `  <url><loc>${site.url}${p.path === '/' ? '/' : p.path}</loc></url>`).join('\n')
+const urls = indexablePages
+  .map((p) => `  <url><loc>${site.url}${p.path === '/' ? '/' : p.path}</loc>${p.updated ? `<lastmod>${p.updated}</lastmod>` : ''}</url>`)
+  .join('\n')
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`)
 console.log(`sitemap.xml: ${indexablePages.length} URLs on ${site.url}`)

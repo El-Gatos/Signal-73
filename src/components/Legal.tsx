@@ -26,7 +26,7 @@ interface LegalPageProps {
  * visible banner, and every unresolved detail is marked inline with <Confirm>.
  */
 export function LegalPage({ path, label, title, lead, questions = [], sections }: LegalPageProps) {
-  const draft = Boolean(metaFor(path).draft)
+  const { draft, updated } = metaFor(path)
   return (
     <>
       <PageHead label={draft ? `${label} · Draft` : label} title={title}>
@@ -80,10 +80,22 @@ export function LegalPage({ path, label, title, lead, questions = [], sections }
               <div className="prose legal__prose">{section.body}</div>
             </section>
           ))}
+          <p className="label muted legal__updated">
+            Last updated:{' '}
+            {updated ? (
+              <time dateTime={updated}>{formatDate(updated)}</time>
+            ) : (
+              <Confirm>the publication date, set when the page is published</Confirm>
+            )}
+          </p>
         </div>
       </div>
     </>
   )
+}
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
 /** Marks a detail the owner has not confirmed yet. The visible label carries the meaning. */

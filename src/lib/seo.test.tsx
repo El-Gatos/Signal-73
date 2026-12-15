@@ -86,7 +86,11 @@ describe('legal pages', () => {
 
   it.each(['/privacy', '/terms'])('%s cannot be published with unconfirmed details', (path) => {
     renderAt(path)
-    if (!metaFor(path).draft) expect(screen.queryAllByText('To confirm:')).toHaveLength(0)
+    const meta = metaFor(path)
+    if (!meta.draft) {
+      expect(screen.queryAllByText('To confirm:')).toHaveLength(0)
+      expect(meta.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
   })
 
   it.each(['/privacy', '/terms'])('%s names the sole proprietor rather than implying a separate company', (path) => {
