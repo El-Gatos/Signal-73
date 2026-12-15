@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
-import { site } from '../content/site'
 import { metaFor } from '../lib/meta'
 import { PageHead } from './PageHead'
 import './Legal.css'
@@ -97,13 +95,10 @@ export function Confirm({ children }: { children: ReactNode }) {
   )
 }
 
-/** The studio's contact route: its public email when configured, otherwise the inquiry form. */
+/** The contact address for legal and privacy matters, confirmed by the owner on 2026-12-15. */
+export const LEGAL_CONTACT = 'hello@signal73.com'
+
+/** The studio's contact route on the legal pages. */
 export function ContactRoute() {
-  return site.email ? (
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-  ) : (
-    <>
-      our <Link to="/contact">project inquiry form</Link>
-    </>
-  )
+  return <a href={`mailto:${LEGAL_CONTACT}`}>{LEGAL_CONTACT}</a>
 }
